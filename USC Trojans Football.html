@@ -1,0 +1,611 @@
+<meta charset="utf-8">
+<title>USC Trojans Audio Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Layout: USC Athletics (SIDEARM nextgen) story page. 1280px wrapper, article card + 332px rail; body column capped at 720px. */
+:root{
+  color-scheme: light;
+  --brand:#9D2235;          /* SC interlock logo cardinal (logo_main.svg fill) = --color-primary */
+  --gold:#FFC72C;           /* --color-secondary */
+  --ink:#262628;            /* --color-theme-safe */
+  --muted:#666666;          /* --color-theme-muted */
+  --line:#E0E0E0;           /* --color-theme-border */
+  --link:#9D2235;           /* --color-theme-link */
+  --link-h:#6E1825;
+  --page:#F9F9F9;           /* --color-theme-surface */
+  --card:#FFFFFF;
+  --elev:#E8E8E8;           /* --color-theme-elevated */
+  --wave-off:#C9CBD3;
+  --fp-bg:#1E1E21;
+  --fp-line:#46464C;
+  --fp-text:#FFFFFF;
+  --fp-muted:#B8B8BF;
+  --fp-label:#FFC72C;
+  --warn-bg:#000000;
+  --warn-fg:#FFD400;
+  --font:Montserrat,"Helvetica Neue",Arial,sans-serif;
+  --stack-h:209px;
+  --fp-bottom:16px;
+  --gut:max(16px,env(safe-area-inset-left,0px));
+  --gut-r:max(16px,env(safe-area-inset-right,0px));
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--page)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:100;background:var(--warn-bg)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4,p,figure{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- Disclaimer + header (sticky stack; the SIDEARM header is sticky) ---------- */
+.top-stack{position:sticky;top:env(safe-area-inset-top,0px);z-index:60}
+.disclaimer{background:var(--warn-bg);color:var(--warn-fg);font-size:13px;line-height:1.4;font-weight:700;text-align:center;padding-block:8px;padding-left:var(--gut);padding-right:var(--gut-r);letter-spacing:.01em}
+
+/* Greek-key utility strip */
+.hdr-top{display:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='172' height='32' viewBox='0 0 172 32' fill='none'%3E%3Cpath d='M172 0.046875H0V2.43344H172V0.046875Z' fill='%23F1F1F1'/%3E%3Cpath d='M172 29.6603H0V32.0469H172V29.6603Z' fill='%23F1F1F1'/%3E%3Cpath d='M161.955 16.7659H164.813L165.769 17.7188H172V7.21094H142.375V17.7188H148.606L149.562 16.7659H152.42V22.4963H127.56V16.7659H130.423L131.374 17.7188H137.605V7.21094H107.98V17.7188H114.215L115.167 16.7659H118.025V22.4963H93.1653V16.7659H96.0279L96.9792 17.7188H103.215V7.21094H73.5895V17.7188H79.8207L80.772 16.7659H83.6347V22.4963H58.7748V16.7659H61.6374L62.5887 17.7188H68.8199V7.21094H39.1947V17.7188H45.4259L46.3815 16.7659H49.2398V22.4963H24.3799V16.7659H27.2426L28.1939 17.7188H34.4251V7.21094H4.79987V17.7188H11.0354L11.9867 16.7659H14.8493V22.4963H0V24.8872H17.232V14.375H11.0008L10.0451 15.3322H7.18684V9.59751H32.0424V15.3322H29.1841L28.2328 14.375H21.9973V24.8872H51.6225V14.375H45.3913L44.44 15.3322H41.5773V9.59751H66.4373V15.3322H63.5746L62.6233 14.375H56.3921V24.8872H86.0173V14.375H79.7861L78.8305 15.3322H75.9722V9.59751H100.832V15.3322H97.9694L97.0181 14.375H90.7826V24.8872H120.408V14.375H114.177L113.225 15.3322H110.363V9.59751H135.223V15.3322H132.36L131.409 14.375H125.177V24.8872H154.803V14.375H148.571L147.616 15.3322H144.757V9.59751H169.617V15.3322H166.755L165.803 14.375H159.572V24.8872H171.998V22.4963H161.955V16.7659Z' fill='%23F1F1F1'/%3E%3C/svg%3E") repeat-x left center/auto 32px}
+.hdr-top__inner{display:flex;justify-content:flex-end;align-items:center;max-width:1280px;height:32px;margin:0 auto}
+.hdr-top__tickets{background:#fff;color:var(--brand);display:flex;align-items:center;height:26px;padding:0 8px;font-size:12px;font-weight:700;line-height:1.25}
+.hdr-top__tickets:hover{text-decoration:underline}
+.hdr-top__icons{display:flex;align-items:center;height:26px;background:#fff}
+.hdr-top__icons a{display:flex;align-items:center;height:18px;padding:0 8px;border-left:1px solid #E0E0E0;color:var(--brand)}
+.hdr-top__icons svg{width:16px;height:16px;fill:currentColor;transition:margin .3s}
+.hdr-top__icons a:hover svg{margin-bottom:5px}
+@media (min-width:1025px){.hdr-top{display:block}}
+html.stuck .hdr-top{display:none}
+
+/* Cardinal primary bar */
+.hdr-primary{background:var(--brand);box-shadow:inset 0 -8px var(--gold);position:relative;z-index:2}
+.hdr-primary__inner{display:flex;align-items:stretch;max-width:1280px;margin:0 auto;height:64px;padding-bottom:6px}
+.hdr-logo{flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:#fff;padding:6px 16px;margin-left:var(--gut)}
+.hdr-logo svg{display:block;height:46px;width:auto}
+.hdr-nav{display:none}
+.hdr-icon{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:56px;color:#fff;transition:background-color .3s,color .3s}
+.hdr-icon svg{width:20px;height:20px;fill:currentColor}
+.hdr-icon:hover{background:var(--gold);color:var(--brand)}
+.hdr-cal{display:none}
+.hdr-conf{display:none}
+.hdr-actions{margin-left:auto;display:flex;align-items:stretch;padding-right:max(0px,env(safe-area-inset-right,0px))}
+.menu-button{position:relative;display:inline-flex;align-items:center;justify-content:center;width:56px;color:#fff}
+.menu__icon,.menu__icon::before,.menu__icon::after{position:absolute;left:50%;width:22px;margin-left:-11px;height:2px;background:#fff;transition:all .25s}
+.menu__icon{top:50%;margin-top:-1px}
+.menu__icon::before,.menu__icon::after{content:"";left:0;margin-left:0;width:100%}
+.menu__icon::before{top:-7px}.menu__icon::after{top:7px}
+[aria-expanded="true"] .menu__icon{background:transparent}
+[aria-expanded="true"] .menu__icon::before{top:0;rotate:45deg}
+[aria-expanded="true"] .menu__icon::after{top:0;rotate:-45deg}
+@media (min-width:1025px){
+  .hdr-primary__inner{height:77px;padding-bottom:8px}
+  .hdr-logo{align-self:flex-start;margin:-32px 0 -32px;padding:16px 32px 20px;box-shadow:0 2px 18px #0000001f;transition:all .3s;position:relative;z-index:3}
+  .hdr-logo svg{height:77px;transition:height .3s}
+  html.stuck .hdr-logo{margin:0 0 -8px;padding:10px 32px;box-shadow:none}
+  html.stuck .hdr-logo svg{height:57px}
+  .hdr-nav{display:flex;flex:1 1 auto;min-width:0}
+  .hdr-nav ul{display:flex;width:100%}
+  .hdr-nav li{flex:1 1 auto;display:flex}
+  .hdr-nav a{width:100%;display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;color:#fff;border-right:1px solid #00000040;padding:0 14px;font-size:14px;font-weight:800;line-height:1.5;text-transform:uppercase;transition:all .25s}
+  .hdr-nav a svg{width:14px;height:14px;fill:currentColor}
+  .hdr-nav a:hover{background:var(--gold);color:var(--brand)}
+  .hdr-actions{margin-left:0;padding-right:0}
+  .hdr-icon{width:78px}
+  .hdr-cal{display:flex}
+  .hdr-search{border-left:1px solid #00000040;border-right:1px solid #00000040}
+  .hdr-conf{display:flex;align-items:center;justify-content:center;width:128px;padding:0 32px;border-right:1px solid #00000040;transition:background-color .3s}
+  .hdr-conf:hover{background:#6E1825}
+  .hdr-conf img{width:64px;height:auto}
+  .menu-button{display:none}
+}
+@media (min-width:1025px) and (max-width:1280px){
+  .hdr-logo{margin-left:16px;padding:8px 32px;box-shadow:none;margin-top:0;margin-bottom:-8px;align-self:stretch}
+  .hdr-logo svg{height:56px}
+  .hdr-nav a{padding:0 8px;font-size:13px}
+  .hdr-icon{width:62px}
+  .hdr-conf{width:112px;padding:0 24px}
+}
+
+/* Sport sub-navigation */
+.sport-nav{background:#fff;border-bottom:2px solid #E0E0E0}
+.sport-nav__inner{display:flex;align-items:center;max-width:1280px;margin:0 auto;padding:0 var(--gut-r) 0 var(--gut);min-height:52px;gap:8px}
+.sport-nav__home{display:flex;align-items:center;margin-right:auto;min-width:0}
+.sport-nav__name{color:var(--brand);font-size:14px;font-weight:800;line-height:1.5;text-transform:uppercase;white-space:nowrap;padding:0 8px 0 0}
+.sport-nav__brag{display:none;margin:0 16px;max-width:200px}
+.sport-nav__brag img{width:191px;height:auto}
+.sport-nav__links{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sport-nav__links::-webkit-scrollbar{display:none}
+.sport-nav__links a,.sport-nav__links button{position:relative;display:flex;align-items:center;height:52px;padding:0 8px;color:var(--brand);font-size:14px;font-weight:500;white-space:nowrap}
+.sport-nav__links a::before,.sport-nav__links button::before{content:"";position:absolute;bottom:0;left:50%;transform:translate(-50%);width:0;height:4px;border-radius:8px;background:var(--gold);transition:width .25s}
+.sport-nav__links a:hover::before,.sport-nav__links button:hover::before{width:calc(100% - 10px)}
+@media (max-width:640px){.sport-nav__links .opt{display:none}.sport-nav__name{font-size:13px}.sport-nav__links a,.sport-nav__links button{padding:0 6px;font-size:13px}.sport-nav__links button{padding-right:0}}
+@media (min-width:768px){.sport-nav__brag{display:block}}
+@media (min-width:1025px){
+  .sport-nav__inner{min-height:66px}
+  .sport-nav__links a,.sport-nav__links button{height:66px}
+  .sport-nav__name{padding-left:0}
+}
+@media (min-width:1328px){.sport-nav__inner{padding:0}}
+
+.ham-menu{position:fixed;right:0;top:calc(var(--stack-h) + env(safe-area-inset-top,0px));bottom:0;width:min(320px,86vw);z-index:55;background:#fff;color:#000;overflow-y:auto;padding:0 0 108px;box-shadow:-8px 0 24px rgba(0,0,0,.2)}
+.ham-menu ul{display:flex;flex-direction:column}
+.ham-menu a{display:flex;justify-content:space-between;align-items:center;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px 16px;border-bottom:1px solid #0000001a;font-size:14px;font-weight:800;text-transform:uppercase}
+.ham-menu a:hover{background:var(--brand);color:#fff}
+.ham-menu .ham-tickets{color:var(--brand)}
+
+/* ---------- Page + article card ---------- */
+.page{max-width:1280px;margin:0 auto;padding:24px var(--gut-r) 0 var(--gut)}
+@media (min-width:768px){.page{padding:32px max(32px,env(safe-area-inset-right,0px)) 0 max(32px,env(safe-area-inset-left,0px))}}
+@media (min-width:1024px){.page{display:grid;grid-template-columns:minmax(0,1fr) 332px;gap:8px;align-items:start;padding-top:48px}}
+@media (min-width:1344px){.page{padding-left:0;padding-right:0}}
+.story{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px #00000014;min-width:0}
+.story__inner{max-width:784px;margin:0 auto;padding:16px 16px 32px}
+@media (min-width:768px){.story__inner{padding:32px 32px 40px}}
+.story__titlebox{display:grid;gap:16px;padding:0 0 32px}
+.story__title{font-size:18px;font-weight:600;line-height:1.5;color:var(--ink)}
+@media (min-width:768px){.story__title{font-size:24px}}
+.story__meta{font-size:12px;line-height:1.5;color:var(--muted)}
+
+.s-share{display:flex;height:38px;width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.s-share>*{flex:1 1 0;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);min-width:0}
+.s-share>*:last-child{border-right:0}
+.s-share__text{display:none;font-size:14px;color:var(--ink)}
+.s-share svg{width:18px;height:18px;fill:currentColor}
+.s-share .print,.s-share .email{color:var(--brand)}
+.s-share .tw{color:#000}.s-share .ig{color:#FF3351}.s-share .fb{color:#1877F2}.s-share .pin{color:#E60023}.s-share .li{color:#2867B2}
+.s-share a:hover,.s-share button:hover{background:#F5F5F5}
+@media (min-width:640px){.s-share{height:60px}}
+@media (min-width:768px){.s-share__text{display:flex}}
+.story__sub{margin-top:16px;font-size:18px;font-weight:600;line-height:1.5;color:var(--ink)}
+@media (min-width:1024px){.story__sub{margin-top:32px}}
+
+/* body text */
+.story-body{font-size:16px;font-weight:500;line-height:1.875;color:var(--ink);overflow-wrap:break-word}
+.story-body p{margin:0 0 30px}
+.story-body strong{font-weight:700}
+.story-body a{color:var(--link);font-weight:500;text-decoration:underline;text-underline-offset:2px}
+.story-body a:hover{color:var(--link-h)}
+.story-body ul{list-style:disc;padding-left:1.625em;margin:0}
+.story-body li{margin:0 0 10px;padding-left:.375em}
+.story-body li::marker{color:var(--ink)}
+
+/* ---------- Right rail ---------- */
+.rail{display:grid;gap:16px;margin-top:24px;min-width:0}
+@media (min-width:1024px){.rail{margin-top:0;gap:16px}}
+.rail-card{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 2px #00000014;padding:24px 16px}
+@media (min-width:768px){.rail-card{padding:32px}}
+.s-heading{display:flex;border-bottom:1px solid var(--line)}
+.s-heading h2{display:inline-flex;font-size:16px;font-weight:900;line-height:1.25;text-transform:uppercase;color:var(--ink);border-bottom:4px solid var(--brand);padding-bottom:8px;margin-bottom:-1px}
+.rel-list{display:grid;gap:24px;margin:32px 0}
+.rel-item a{display:block;color:var(--brand);font-size:16px;font-weight:600;line-height:1.5}
+.rel-item a:hover{text-decoration:underline}
+.rel-item time{display:block;margin-top:8px;font-size:12px;line-height:1.5;color:var(--muted)}
+.btn-all{display:flex;align-items:center;justify-content:center;height:52px;border-radius:10px;background:var(--elev);color:var(--brand);font-size:14px;font-weight:700}
+.btn-all:hover{background:#DADADA}
+.people{margin-top:16px}
+.person{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.person:last-child{border-bottom:0}
+.person__num{flex:0 0 80px;width:80px;height:80px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;line-height:1;letter-spacing:-.5px;box-shadow:inset 0 0 0 3px var(--gold)}
+.person__name{display:block;font-size:16px;font-weight:700;line-height:1.5;color:var(--brand)}
+.person__name:hover{text-decoration:underline}
+.person__pos{font-size:12px;line-height:1.5;color:var(--muted)}
+@media (min-width:1024px){.people{max-height:560px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}}
+
+/* ---------- Instaread inline player ---------- */
+.ir-player{width:100%;margin:32px 0;background:#fff;border:1px solid #E3E5EA;border-radius:8px;padding:12px 16px;display:flex;align-items:center;gap:16px;font-family:var(--font)}
+@media (min-width:768px){.ir-player{margin:40px 0}}
+.ir-main{flex:1 1 auto;min-width:0}
+.ir-title{font-size:14px;line-height:18px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.ir-row{display:flex;align-items:center;gap:12px}
+.ir-play{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,filter .15s}
+.ir-play:hover{filter:brightness(1.08)}
+.ir-play:active{transform:scale(.95)}
+.ir-play svg{width:16px;height:16px}
+.ir-wave{position:relative;flex:1 1 auto;min-width:0;height:40px;cursor:pointer;touch-action:none}
+.ir-bar{position:absolute;top:50%;width:2px;border-radius:2px;background:var(--wave-off);translate:0 -50%;transition:background-color .12s}
+.ir-bar.on{background:var(--brand)}
+.ir-bar.live{animation:irPulse .6s ease-in-out infinite alternate}
+@keyframes irPulse{from{scale:1 1}to{scale:1 .55}}
+.ir-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;padding-left:56px}
+.ir-time{font-size:11px;line-height:14px;color:#6B6F7B;font-variant-numeric:tabular-nums}
+.ir-mark{display:inline-flex;align-items:center;gap:4px;font-size:10px;line-height:12px;color:#6B6F7B;font-weight:500}
+.ir-mark img{width:auto;height:11px}
+.ir-ad{flex:0 0 auto;width:clamp(96px,30%,210px);display:flex;flex-direction:column;gap:4px}
+.ir-ad span{font-size:11px;line-height:14px;color:#8A8E99}
+.ir-ad img{width:100%;height:auto;border-radius:4px}
+@media (max-width:479px){
+  .ir-player{padding:12px;gap:12px}
+  .ir-row{gap:8px}
+  .ir-foot{padding-left:52px}
+}
+
+/* ---------- Floating player ---------- */
+.fp{position:fixed;left:50%;bottom:var(--fp-bottom);z-index:80;width:min(620px,calc(100% - 32px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));translate:-50% calc(100% + var(--fp-bottom) + 24px);transition:translate .35s cubic-bezier(.2,.8,.2,1),bottom .2s;background:var(--fp-bg);color:var(--fp-text);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:10px 14px;display:flex;align-items:center;gap:12px;font-family:var(--font)}
+.fp.show{translate:-50% 0}
+@media (prefers-reduced-motion:reduce){.fp{transition:none}}
+.fp-play{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.fp-play svg{width:15px;height:15px}
+.fp-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
+.fp-top{display:flex;align-items:baseline;gap:10px;min-width:0}
+.fp-label{flex:0 0 auto;font-size:11px;line-height:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fp-label)}
+.fp-mq{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;font-size:14px;line-height:18px;font-weight:700}
+.fp-mq span{display:inline-block;will-change:transform}
+.fp-mq.scroll span{animation:fpMq var(--mq-d,10s) linear infinite alternate}
+@keyframes fpMq{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(var(--mq-shift,0px))}}
+@media (prefers-reduced-motion:reduce){.fp-mq.scroll span{animation:none}.fp-mq{text-overflow:ellipsis}}
+.fp-bot{display:flex;align-items:center;gap:10px}
+.fp-track{position:relative;flex:1 1 auto;height:16px;cursor:pointer;touch-action:none}
+.fp-track::before{content:"";position:absolute;left:0;right:0;top:6px;height:4px;border-radius:2px;background:var(--fp-line)}
+.fp-fill{position:absolute;left:0;top:6px;height:4px;border-radius:2px;background:var(--brand);width:0}
+.fp-knob{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--brand);left:0}
+.fp-time{flex:0 0 auto;font-size:12px;line-height:16px;color:var(--fp-muted);font-variant-numeric:tabular-nums}
+.fp-skip{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1.5px solid #6B6B72;color:var(--fp-text);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.fp-skip:hover{border-color:var(--fp-text)}
+.fp-close{flex:0 0 28px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--fp-muted)}
+.fp-close:hover{color:var(--fp-text)}
+.fp-close svg{width:16px;height:16px}
+@media (max-width:479px){
+  .fp{padding:8px 10px;gap:8px}
+  .fp-play{flex-basis:36px;width:36px;height:36px}
+  .fp-skip{flex-basis:32px;width:32px;height:32px;font-size:11px}
+  .fp-label{display:none}
+  .fp-time{font-size:11px}
+}
+
+/* ---------- Demo badge ---------- */
+.demo-badge{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;background:var(--warn-bg);color:var(--warn-fg);border:1px solid var(--warn-fg);border-radius:6px;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.04em;padding:7px 10px;pointer-events:none}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--brand);color:#fff;margin-top:40px;box-shadow:inset 0 8px var(--gold)}
+.site-footer .wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:48px var(--gut-r) 112px var(--gut)}
+@media (min-width:1344px){.site-footer .wrap{padding-left:0;padding-right:0}}
+.foot-brand{display:flex;align-items:center;gap:16px}
+.foot-brand__logo{display:flex;align-items:center;justify-content:center;background:#fff;padding:8px 14px;border-radius:4px}
+.foot-brand__logo svg{height:46px;width:auto;display:block}
+.foot-brand__name{font-size:18px;font-weight:800;line-height:1.3;text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.foot-copy{font-size:14px;line-height:20px;color:#fff;font-weight:500}
+</style>
+
+<div class="top-stack" id="topStack">
+  <div class="disclaimer" role="note">⚠ DISCLAIMER: This webpage is a clone for DEMO purposes only. There is no audio — only the audio player interface is shown.</div>
+  <div class="hdr-top">
+    <div class="hdr-top__inner">
+      <a class="hdr-top__tickets" href="https://usctrojans.com/sports/2017/8/17/usc-ticket-information.aspx" target="_blank" rel="noopener noreferrer">Buy Tickets</a>
+      <div class="hdr-top__icons">
+        <a href="https://www.instagram.com/usc_athletics" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3.081c1.6 0 1.792.006 2.425.035.38.005.757.075 1.114.207.26.096.496.25.69.448.199.194.352.43.448.69.133.357.202.734.207 1.114.029.633.035.823.035 2.425 0 1.602-.006 1.792-.035 2.425a3.34 3.34 0 0 1-.207 1.114 1.986 1.986 0 0 1-1.138 1.138 3.322 3.322 0 0 1-1.114.207c-.633.029-.823.035-2.425.035-1.602 0-1.792-.006-2.425-.035a3.322 3.322 0 0 1-1.114-.207 1.857 1.857 0 0 1-.69-.448 1.867 1.867 0 0 1-.448-.69 3.324 3.324 0 0 1-.207-1.114C3.087 9.792 3.081 9.6 3.081 8c0-1.6.006-1.792.035-2.425a3.34 3.34 0 0 1 .207-1.114c.096-.26.25-.496.448-.69.194-.199.43-.352.69-.448a3.323 3.323 0 0 1 1.114-.207c.633-.029.825-.035 2.425-.035zM8 2c-1.63 0-1.834.007-2.474.036a4.39 4.39 0 0 0-1.456.279c-.4.15-.763.387-1.063.692-.305.3-.542.663-.692 1.063a4.413 4.413 0 0 0-.279 1.456C2.006 6.166 2 6.371 2 8c0 1.63.007 1.834.036 2.474.01.499.104.992.279 1.46.15.4.387.763.692 1.062.3.306.663.542 1.063.693.466.174.958.268 1.456.278.64.026.845.033 2.474.033 1.63 0 1.834-.007 2.474-.036a4.41 4.41 0 0 0 1.456-.279 3.073 3.073 0 0 0 1.755-1.752 4.41 4.41 0 0 0 .279-1.456C13.994 9.834 14 9.63 14 8s-.007-1.834-.036-2.474a4.41 4.41 0 0 0-.279-1.456c-.15-.4-.387-.763-.692-1.063a2.934 2.934 0 0 0-1.06-.692 4.413 4.413 0 0 0-1.459-.279C9.834 2.006 9.629 2 8 2z"/><path d="M8 4.919a3.081 3.081 0 1 0 0 6.162A3.081 3.081 0 0 0 8 4.92zM8 10a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.202-4.483a.72.72 0 1 0 0-1.44.72.72 0 0 0 0 1.44z"/></svg></a>
+        <a href="https://twitter.com/USC_Athletics" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M11.434 3h1.821L9.283 7.552 14 13.759h-3.641l-2.98-3.725-3.31 3.725h-1.82l4.303-4.883L2 3h3.807l2.565 3.476L11.435 3zm-.662 9.683h.993L5.228 4.076H4.152l6.62 8.607z"/></svg></a>
+        <a href="https://www.facebook.com/USCTrojans/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8.037C14 4.703 11.314 2 8 2S2 4.703 2 8.037C2 11.05 4.194 13.547 7.062 14V9.782H5.54V8.037h1.523v-1.33c0-1.513.897-2.349 2.267-2.349.656 0 1.343.118 1.343.118v1.485h-.757c-.745 0-.977.466-.977.943v1.133h1.663l-.265 1.744H8.938v4.218C11.806 13.546 14 11.05 14 8.037z"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header" id="masthead">
+    <div class="hdr-primary">
+      <div class="hdr-primary__inner">
+        <a class="hdr-logo" href="https://usctrojans.com/" aria-label="USC Athletics home"><svg viewBox="0 0 50 77" width="50" height="77" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="USC SC interlock logo"><path d="M37.3614 40.096V31.2877H42.1789L48.799 38.2065V46.928H39.685V40.096H37.3614ZM36.1978 43.2011L29.5777 50.12H24.7637V41.3117H27.0873V30.0755H8.50851L1.88839 23.1566V8.13799L8.51199 1.21914H29.5812L36.2013 8.14146V16.863H27.0873V10.0275H11.0024V21.2671H29.5777L36.1978 28.186V43.2046V43.2011ZM23.6001 40.096V66.976H39.685V60.144H48.799V68.869L42.1754 75.7878H21.1062L14.4861 68.869V38.21L21.1097 31.2911H25.9272V40.0995H23.6036L23.6001 40.096ZM13.326 50.12H8.50851L1.88839 43.2011V34.4796H11.0024V41.3117H13.326V50.12ZM49.9591 48.1437V37.7029L42.6582 30.072H37.3579V27.6789L30.057 20.048H12.1625V11.2397H25.9237V18.0717H37.3614V7.63088L30.0605 0H8.02919L0.728271 7.63088V23.6568L8.02919 31.2877H19.4669L13.3295 37.7029V40.096H12.1659V33.264H0.728271V43.7048L8.02919 51.3357H13.326V69.3691L20.6269 77H42.6582L49.9591 69.3691V58.9283H38.5215V65.7603H24.7602V51.3322H30.057L37.3579 43.7013V41.3082H38.518V48.1402H49.9557L49.9591 48.1437Z" fill="#FFCD03"/><path d="M39.685 46.928H48.7989V38.2065L42.1788 31.2877H37.3613V40.096H39.685V46.928Z" fill="#9D2235"/><path d="M11.0024 21.2636V10.024H27.0873V16.856H36.1978V8.13449L29.5777 1.21564H8.51203L1.88843 8.13449V23.1531L8.50855 30.072H27.0873V41.3082H24.7637V50.12H29.5777L36.1978 43.2011V28.1825L29.5777 21.2636H11.0024Z" fill="#9D2235"/><path d="M11.0024 34.4762H1.88843V43.1977L8.50855 50.12H13.326V41.3082H11.0024V34.4762Z" fill="#9D2235"/><path d="M25.9237 31.2877H21.1097L14.4861 38.203V38.2065V68.8655L21.1062 75.7843H42.1754L48.799 68.8655V60.144H39.685V66.976H23.6001V40.096H25.9237V31.2877Z" fill="#9D2235"/></svg></a>
+        <nav class="hdr-nav" aria-label="Main">
+          <ul>
+            <li><a href="https://usctrojans.com/">Sports <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.467 6.466l-4 4a.605.605 0 0 1-.467.2.605.605 0 0 1-.467-.2l-4-4c-.2-.2-.266-.466-.133-.733.067-.267.333-.4.6-.4h8c.267 0 .533.133.6.4.133.267.067.533-.133.733z"/></svg></a></li>
+            <li><a href="https://usctrojans.com/sports/2017/8/17/usc-ticket-information.aspx">Tickets <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.467 6.466l-4 4a.605.605 0 0 1-.467.2.605.605 0 0 1-.467-.2l-4-4c-.2-.2-.266-.466-.133-.733.067-.267.333-.4.6-.4h8c.267 0 .533.133.6.4.133.267.067.533-.133.733z"/></svg></a></li>
+            <li><a href="https://usctrojans.com/">Fans <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.467 6.466l-4 4a.605.605 0 0 1-.467.2.605.605 0 0 1-.467-.2l-4-4c-.2-.2-.266-.466-.133-.733.067-.267.333-.4.6-.4h8c.267 0 .533.133.6.4.133.267.067.533-.133.733z"/></svg></a></li>
+            <li><a href="https://usctrojans.com/">Inside Athletics <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.467 6.466l-4 4a.605.605 0 0 1-.467.2.605.605 0 0 1-.467-.2l-4-4c-.2-.2-.266-.466-.133-.733.067-.267.333-.4.6-.4h8c.267 0 .533.133.6.4.133.267.067.533-.133.733z"/></svg></a></li>
+            <li><a href="https://usctrojans.com/">Shop <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.467 6.466l-4 4a.605.605 0 0 1-.467.2.605.605 0 0 1-.467-.2l-4-4c-.2-.2-.266-.466-.133-.733.067-.267.333-.4.6-.4h8c.267 0 .533.133.6.4.133.267.067.533-.133.733z"/></svg></a></li>
+            <li><a href="https://usctrojans.com/">Trojan Athletic Fund <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.467 6.466l-4 4a.605.605 0 0 1-.467.2.605.605 0 0 1-.467-.2l-4-4c-.2-.2-.266-.466-.133-.733.067-.267.333-.4.6-.4h8c.267 0 .533.133.6.4.133.267.067.533-.133.733z"/></svg></a></li>
+          </ul>
+        </nav>
+        <div class="hdr-actions">
+          <a class="hdr-icon hdr-cal" href="https://usctrojans.com/calendar" aria-label="Go to composite calendar"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.666 2h-1.333v-.666a.666.666 0 1 0-1.333 0V2H6v-.666a.667.667 0 1 0-1.334 0V2H3.333a2 2 0 0 0-2 2v9.334a2 2 0 0 0 2 2h9.333a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-10 2a.667.667 0 0 1 .667-.666h1.333V4A.667.667 0 0 0 6 4v-.666h4V4a.667.667 0 1 0 1.333 0v-.666h1.333a.666.666 0 0 1 .667.666v2H2.666V4zm10.667 9.334a.667.667 0 0 1-.667.666H3.333a.667.667 0 0 1-.667-.666v-6h10.667v6z"/></svg></a>
+          <button class="hdr-icon hdr-search" type="button" aria-label="Search"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M14.466 13.526L12.02 11.08a6 6 0 1 0-.94.94l2.446 2.446a.664.664 0 1 0 .94-.94zm-11.8-6.193a4.663 4.663 0 0 1 4.667-4.667A4.663 4.663 0 0 1 10.66 10.6c-.014.006-.027.013-.034.026-.013.014-.013.027-.026.034a4.663 4.663 0 0 1-7.933-3.327z"/></svg></button>
+          <a class="hdr-conf" href="https://bigten.org/" target="_blank" rel="noopener noreferrer" aria-label="Big Ten, opens in a new tab"><img src="data:image/png;base64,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" alt="Big Ten" width="64" height="26"></a>
+          <button class="menu-button" id="hamBtn" aria-label="Toggle menu" aria-controls="hamMenu" aria-expanded="false"><span class="menu__icon" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </div>
+    <nav class="sport-nav" aria-label="Sport">
+      <div class="sport-nav__inner">
+        <div class="sport-nav__home">
+          <a class="sport-nav__name" href="https://usctrojans.com/sports/womens-basketball">Women's Basketball</a>
+          <a class="sport-nav__brag" href="https://usctrojans.com/sports/2020/7/6/usc-trojans-womens-basketball-national-ncaa-championships.aspx" aria-label="USC Trojans Women's Basketball - 2-Time National Champions"><img src="data:image/png;base64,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" alt="2-Time National Champions" width="191" height="27"></a>
+        </div>
+        <div class="sport-nav__links">
+          <a class="opt" href="https://usctrojans.com/sports/womens-basketball/roster">Roster</a>
+          <a href="https://usctrojans.com/sports/womens-basketball/schedule">Schedule</a>
+          <a href="https://usctrojans.com/sports/womens-basketball/archives">News</a>
+          <a class="opt" href="https://usctrojans.com/sports/womens-basketball/stats">Stats</a>
+          <a class="opt" href="https://www.uscwbbcamp.com" target="_blank" rel="noopener noreferrer">Camps</a>
+          <button type="button">More +</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+</div>
+
+<nav class="ham-menu" id="hamMenu" aria-label="Menu" hidden>
+  <ul>
+    <li><a href="https://usctrojans.com/">Sports <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.467 6.466l-4 4a.605.605 0 0 1-.467.2.605.605 0 0 1-.467-.2l-4-4c-.2-.2-.266-.466-.133-.733.067-.267.333-.4.6-.4h8c.267 0 .533.133.6.4.133.267.067.533-.133.733z"/></svg></a></li>
+    <li><a href="https://usctrojans.com/sports/2017/8/17/usc-ticket-information.aspx">Tickets <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.467 6.466l-4 4a.605.605 0 0 1-.467.2.605.605 0 0 1-.467-.2l-4-4c-.2-.2-.266-.466-.133-.733.067-.267.333-.4.6-.4h8c.267 0 .533.133.6.4.133.267.067.533-.133.733z"/></svg></a></li>
+    <li><a href="https://usctrojans.com/">Fans <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.467 6.466l-4 4a.605.605 0 0 1-.467.2.605.605 0 0 1-.467-.2l-4-4c-.2-.2-.266-.466-.133-.733.067-.267.333-.4.6-.4h8c.267 0 .533.133.6.4.133.267.067.533-.133.733z"/></svg></a></li>
+    <li><a href="https://usctrojans.com/">Inside Athletics <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.467 6.466l-4 4a.605.605 0 0 1-.467.2.605.605 0 0 1-.467-.2l-4-4c-.2-.2-.266-.466-.133-.733.067-.267.333-.4.6-.4h8c.267 0 .533.133.6.4.133.267.067.533-.133.733z"/></svg></a></li>
+    <li><a href="https://usctrojans.com/">Shop <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.467 6.466l-4 4a.605.605 0 0 1-.467.2.605.605 0 0 1-.467-.2l-4-4c-.2-.2-.266-.466-.133-.733.067-.267.333-.4.6-.4h8c.267 0 .533.133.6.4.133.267.067.533-.133.733z"/></svg></a></li>
+    <li><a href="https://usctrojans.com/">Trojan Athletic Fund <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.467 6.466l-4 4a.605.605 0 0 1-.467.2.605.605 0 0 1-.467-.2l-4-4c-.2-.2-.266-.466-.133-.733.067-.267.333-.4.6-.4h8c.267 0 .533.133.6.4.133.267.067.533-.133.733z"/></svg></a></li>
+    <li><a class="ham-tickets" href="https://usctrojans.com/sports/2017/8/17/usc-ticket-information.aspx">Buy Tickets</a></li>
+  </ul>
+</nav>
+
+<main class="page" id="main">
+  <article class="story">
+    <div class="story__inner">
+      <div class="story__titlebox">
+        <h1 class="story__title" id="articleTitle">Saniyah Hall’s Career Night Powers No. 4 USC Past Grambling State, 120-55</h1>
+        <p class="story__meta">December 08, 2026 | Women's Basketball</p>
+      </div>
+      <div class="s-share" role="group" aria-label="Share">
+        <div class="s-share__text">Share:</div>
+        <button class="print" type="button" aria-label="Share by printing"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.334 5.334h-.667v-4A.666.666 0 0 0 12 .667H4a.667.667 0 0 0-.666.667v4h-.667a2 2 0 0 0-2 2v3.333a2 2 0 0 0 2 2h.667v2a.667.667 0 0 0 .666.667h8a.667.667 0 0 0 .667-.667v-2h.667a2 2 0 0 0 2-2V7.334a2 2 0 0 0-2-2zM4.667 2h6.667v3.334H4.667V2zm6.667 12H4.667v-4h6.667v4zM14 10.667a.667.667 0 0 1-.666.667h-.667v-2A.666.666 0 0 0 12 8.667H4a.667.667 0 0 0-.666.667v2h-.667A.667.667 0 0 1 2 10.667V7.334a.667.667 0 0 1 .667-.667h10.667a.667.667 0 0 1 .666.667v3.333z"/></svg></button>
+        <a class="email" href="mailto:?subject=Saniyah%20Hall%E2%80%99s%20Career%20Night%20Powers%20No.%204%20USC%20Past%20Grambling%20State%2C%20120-55&amp;body=https%3A%2F%2Fusctrojans.com%2Fnews%2F2026%2F12%2F8%2Fno-4-usc-womens-basketball-recap-story" aria-label="Share via email"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.334 2H2.667A1.99 1.99 0 0 0 .674 3.9a.505.505 0 0 0-.007.1v8a2 2 0 0 0 2 2h10.667a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM2.667 3.333h10.667a.661.661 0 0 1 .593.374L8.001 7.853 2.074 3.707a.661.661 0 0 1 .593-.374zM14.001 12a.666.666 0 0 1-.667.667H2.667A.667.667 0 0 1 2.001 12V5.28l5.62 3.933a.661.661 0 0 0 .76 0L14 5.28V12z"/></svg></a>
+        <a class="tw" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fusctrojans.com%2Fnews%2F2026%2F12%2F8%2Fno-4-usc-womens-basketball-recap-story" target="_blank" rel="noopener noreferrer" aria-label="Share via X, opens in new tab"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M11.434 3h1.821L9.283 7.552 14 13.759h-3.641l-2.98-3.725-3.31 3.725h-1.82l4.303-4.883L2 3h3.807l2.565 3.476L11.435 3zm-.662 9.683h.993L5.228 4.076H4.152l6.62 8.607z"/></svg></a>
+        <a class="ig" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Share via Instagram, opens in new tab"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3.081c1.6 0 1.792.006 2.425.035.38.005.757.075 1.114.207.26.096.496.25.69.448.199.194.352.43.448.69.133.357.202.734.207 1.114.029.633.035.823.035 2.425 0 1.602-.006 1.792-.035 2.425a3.34 3.34 0 0 1-.207 1.114 1.986 1.986 0 0 1-1.138 1.138 3.322 3.322 0 0 1-1.114.207c-.633.029-.823.035-2.425.035-1.602 0-1.792-.006-2.425-.035a3.322 3.322 0 0 1-1.114-.207 1.857 1.857 0 0 1-.69-.448 1.867 1.867 0 0 1-.448-.69 3.324 3.324 0 0 1-.207-1.114C3.087 9.792 3.081 9.6 3.081 8c0-1.6.006-1.792.035-2.425a3.34 3.34 0 0 1 .207-1.114c.096-.26.25-.496.448-.69.194-.199.43-.352.69-.448a3.323 3.323 0 0 1 1.114-.207c.633-.029.825-.035 2.425-.035zM8 2c-1.63 0-1.834.007-2.474.036a4.39 4.39 0 0 0-1.456.279c-.4.15-.763.387-1.063.692-.305.3-.542.663-.692 1.063a4.413 4.413 0 0 0-.279 1.456C2.006 6.166 2 6.371 2 8c0 1.63.007 1.834.036 2.474.01.499.104.992.279 1.46.15.4.387.763.692 1.062.3.306.663.542 1.063.693.466.174.958.268 1.456.278.64.026.845.033 2.474.033 1.63 0 1.834-.007 2.474-.036a4.41 4.41 0 0 0 1.456-.279 3.073 3.073 0 0 0 1.755-1.752 4.41 4.41 0 0 0 .279-1.456C13.994 9.834 14 9.63 14 8s-.007-1.834-.036-2.474a4.41 4.41 0 0 0-.279-1.456c-.15-.4-.387-.763-.692-1.063a2.934 2.934 0 0 0-1.06-.692 4.413 4.413 0 0 0-1.459-.279C9.834 2.006 9.629 2 8 2z"/><path d="M8 4.919a3.081 3.081 0 1 0 0 6.162A3.081 3.081 0 0 0 8 4.92zM8 10a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.202-4.483a.72.72 0 1 0 0-1.44.72.72 0 0 0 0 1.44z"/></svg></a>
+        <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fusctrojans.com%2Fnews%2F2026%2F12%2F8%2Fno-4-usc-womens-basketball-recap-story" target="_blank" rel="noopener noreferrer" aria-label="Share via Facebook, opens in new tab"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8.037C14 4.703 11.314 2 8 2S2 4.703 2 8.037C2 11.05 4.194 13.547 7.062 14V9.782H5.54V8.037h1.523v-1.33c0-1.513.897-2.349 2.267-2.349.656 0 1.343.118 1.343.118v1.485h-.757c-.745 0-.977.466-.977.943v1.133h1.663l-.265 1.744H8.938v4.218C11.806 13.546 14 11.05 14 8.037z"/></svg></a>
+        <a class="pin" href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fusctrojans.com%2Fnews%2F2026%2F12%2F8%2Fno-4-usc-womens-basketball-recap-story" target="_blank" rel="noopener noreferrer" aria-label="Share via Pinterest, opens in new tab"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M8 2a5.867 5.867 0 0 0-3.027.822 5.923 5.923 0 0 0-2.151 2.15A5.867 5.867 0 0 0 2 8c0 .804.155 1.57.466 2.301a6.002 6.002 0 0 0 3.123 3.192c-.018-.539.018-.995.11-1.37l.767-3.274-.055-.123a1.73 1.730 0 0 1-.082-.329 2.267 2.267 0 0 1-.055-.493c0-.438.112-.808.336-1.11.223-.3.5-.452.828-.452.265 0 .466.085.603.254.137.169.206.386.206.65 0 .165-.032.375-.096.63-.037.129-.11.37-.22.727-.1.329-.173.584-.219.767a.963.963 0 0 0 .041.582.91.91 0 0 0 .35.425c.16.105.344.157.555.157.365 0 .698-.146 1-.438.283-.283.504-.67.664-1.158.16-.488.24-1.02.24-1.596 0-.438-.098-.833-.295-1.184a2.015 2.015 0 0 0-.842-.816c-.384-.2-.836-.3-1.357-.3-.584 0-1.11.136-1.575.41a2.693 2.693 0 0 0-1.020 1.041 2.900 2.900 0 0 0-.363 1.425c0 .456.132.85.397 1.178a.527.527 0 0 1 .103.157.319.319 0 0 1-.007.172 1.937 1.937 0 0 0-.069.246l-.055.233c-.018.073-.054.123-.11.15-.054.028-.118.028-.19 0-.403-.164-.713-.46-.932-.89-.201-.392-.302-.858-.302-1.397 0-.603.16-1.183.48-1.74a3.946 3.946 0 0 1 1.424-1.424c.694-.393 1.489-.59 2.384-.59.74 0 1.406.165 2 .494.557.31.995.73 1.315 1.26.32.53.48 1.091.48 1.685 0 .776-.138 1.477-.412 2.103-.274.625-.655 1.116-1.143 1.472a2.775 2.775 0 0 1-1.678.535c-.311 0-.605-.073-.884-.22-.279-.146-.473-.32-.582-.52l-.425 1.644c-.11.41-.31.84-.603 1.287A5.789 5.789 0 0 0 8 14a5.867 5.867 0 0 0 3.027-.822 5.923 5.923 0 0 0 2.151-2.15A5.874 5.874 0 0 0 14 8a5.867 5.867 0 0 0-.822-3.027 5.923 5.923 0 0 0-2.150-2.151A5.867 5.867 0 0 0 8 2z"/></svg></a>
+        <a class="li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fusctrojans.com%2Fnews%2F2026%2F12%2F8%2Fno-4-usc-womens-basketball-recap-story" target="_blank" rel="noopener noreferrer" aria-label="Share via LinkedIn, opens in new tab"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M12.225 12.224h-1.779V9.44c0-.664-.011-1.519-.924-1.519-.926 0-1.068.724-1.068 1.470v2.833H6.676V6.498h1.707v.783h.023a1.87 1.87 0 0 1 1.684-.925c1.802 0 2.135 1.185 2.135 2.728v3.14zM4.67 5.716a1.032 1.032 0 1 1-.001-2.064 1.032 1.032 0 0 1 0 2.064zm.889 6.509h-1.78V6.498h1.78v5.727zM13.11 2H2.885A.876.876 0 0 0 2 2.866v10.268a.876.876 0 0 0 .885.866h10.226a.879.879 0 0 0 .889-.866V2.865A.877.877 0 0 0 13.111 2z"/></svg></a>
+      </div>
+      <p class="story__sub">The Trojans scored a program-record 78 first-half points as Saniyah Hall led five players in double figures with a career-high 27.</p>
+
+      <!-- Instaread inline player: directly above the first body paragraph -->
+        <div class="ir-player" id="irInline" aria-label="Audio player">
+          <div class="ir-main">
+            <div class="ir-title">Listen to audio version of this article</div>
+            <div class="ir-row">
+              <button class="ir-play" id="irPlay" aria-label="Play audio" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6c0 .6.7 1 1.2.7l9-5.8c.5-.3.5-1 0-1.3l-9-5.9C4.7 1.2 4 1.6 4 2.2z"/></svg></button>
+              <div class="ir-wave" id="irWave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            </div>
+            <div class="ir-foot">
+              <span class="ir-time" id="irTime">0:00 / 0:00</span>
+              <span class="ir-mark"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAoCAYAAADt5povAAAD60lEQVR42tWXW2hcRRjHfzNzdrPaZncbmwtWNg3eWlEIQYu5mZaij1q0eGlLEpIQirX0wSdvUKggghfMgyJaW/C5aKQP4rPRtdFIbPtSkyJJrE2bi9KSPXsuMz7k0uzu2XWz2Qb8YOAwc+b7z/ef//fNjDDGGDbQ5EaArI7IWj3w1deDnP32O4QQGAMi6+e1muukeerJvRx66cXgCC/9Psb3Q0lAYEmJlBK1rqaQWSRmRCiFpGbrVo4eOUykooL1bq8xhviWOAaDQAQAWpKr01c5cLATgVwiYBlUrPk7ZS/Q3XWAt15/LThC39fU1FTz7jtvEwmHMSWArP7W2qeutqYApQjSqTTJ5DAhS61bnZ7r0tTUSH0ikQdQCf6+8Q+ffn4KYwRLtJdstr1Ab/ch9uzuCAY0gBCSSCRS0JHWenGBcrUCc6kVaMKhUP7EF2ax5TPf17iuQ7QySrQyiuc4aN8PSG9zy1+Wj8wIBWiRD8wnHoty7OjLPNHWghCCoR+TfDTwMTNz8yiVu+eL/kR+wGUygvJJSsmJ42+yd8+t/Xhu39PUVlfzyrFX8bRBiNzZIiuXi6LU8zx2PHg/uzvac8baWpt55OGdeK4bAJYbgCyGUmMMscpKlAyu9bFoNLAqBVEqi6FUKcX45T+YmZ/PGbtx8yaXxsZRlhW4mJIoVUpxZXqa994fYCFlr/Sn0w4ffDjAxOSVQNGsS6UV4TCD35zl8vgY7a0tIAVDPyQZ/e0CoYoIGF0+la4kvDH8PDJKcnhkJfJwOBwIlo9Sq9jEl1LS0ryLTXfewbIPIcC204yMjOJ63mJHOSjVxhC2FCeOv8E9d2/LGLt2fYZnnn2etOsiswBLVulyufI8PzBHC80rSaWFTADCyEDIkhP/v+5kRoChjIlfGE4sRSI2htKCdN8OSsX/i1IEwoiyUpodQgZgbV0teo2X+0KUagw1dbX5AVtbmqmKx/B9vW5KtdZEN2+mo601P+D2RIK+ni4cx8b3c6tK4BUioM/XmrRt09V5kAfuu7fwadHX240QgpOnvmR2bg6QaKNRGHzPz1mI9j0cJ00qlUJIgcAQj8c40t/D4f7eIBEFv1gmpqb46dww16avA4apP//i/MWLRCIVGbfPtO3w0I6dJBLb8NHUVlez67FHaaivz6fa4p5Iv4z8ygudPShpLZ5CS7Nc1+P0yU9ob3m8qD23ihWH4ziElIVlhdBaYwwoJREGPNe5PU9ugyFl21TFYtxVtQXbttF6bWlUdIS+72NJyf79++jv60YpxWdfnObMmcGVM7G4YlDkHk5MTjIzO0tTY2NG/+j5C0QrN9GwvaG8gOWyfwGKXLfRWmS4qAAAAABJRU5ErkJggg==" alt="">Instaread</span>
+            </div>
+          </div>
+          <div class="ir-ad">
+            <span>Sponsored by</span>
+            <img src="data:image/jpeg;base64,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" width="420" height="128" alt="Netflix advertisement">
+          </div>
+        </div>
+
+      <div class="story-body" id="articleBody">
+<p><strong>LOS ANGELES —</strong> Freshman <a href="https://usctrojans.com/sports/womens-basketball/roster/saniyah-hall/18629">Saniyah Hall</a> scored a career-high 27 points as No. 4 USC women's basketball delivered a historic offensive performance in a 120-55 victory over Grambling State on Tuesday night at the Galen Center.</p>
+<p>The Women of Troy tied the program record with 40 first-quarter points before reaching halftime with a school-record 78. Their 120 points are the program's third-highest total.</p>
+<p>Hall was 9-for-11 from the field and 8-for-8 at the line; <a href="https://usctrojans.com/sports/womens-basketball/roster/juju-watkins/18627">JuJu Watkins</a> and <a href="https://usctrojans.com/sports/womens-basketball/roster/jazzy-davidson/18622">Jazzy Davidson</a> scored 19 each, <a href="https://usctrojans.com/sports/womens-basketball/roster/laura-williams/18628">Laura Williams</a> 12 and <a href="https://usctrojans.com/sports/womens-basketball/roster/kennedy-smith/18626">Kennedy Smith</a> 10.</p>
+<p>Watkins added seven assists without a turnover, and <a href="https://usctrojans.com/sports/womens-basketball/roster/sara-okeke/18632">Sara Okeke</a> blocked a career-best four shots.</p>
+<p>USC shot 67.2 percent (43 of 64) with 29 assists, held Grambling State to 27.6 percent and won the boards 44-24.</p>
+<p><strong>HOW IT HAPPENED</strong><br>Hall's early three and two Okeke layups put USC ahead for good, and a 16-2 run made it 24-8 with 4:22 left in the first.</p>
+<p>Watkins scored 13 in a 40-21 opening quarter that matched the program record set against Cal Poly on Nov. 9, 2024.</p>
+<p>Hall scored three straight baskets in a 12-2 start to the second, and a Williams putback made it 52-23.</p>
+<p>A nearly five-minute field-goal drought for the Lady Tigers helped stretch the lead to 68-27.</p>
+<p>USC made its last eight shots of the half to lead 78-32, beating the 65-point half record set against Northwestern in 1982.</p>
+<p>A Davidson three started the third quarter, and scoring from <a href="https://usctrojans.com/sports/womens-basketball/roster/rian-forestier/18624">Rian Forestier</a>, Williams, <a href="https://usctrojans.com/sports/womens-basketball/roster/pania-davis/18630">Pania Davis</a> and Hall pushed it to 100-46.</p>
+<p>Hall added five in the fourth, and <a href="https://usctrojans.com/sports/womens-basketball/roster/alesia-talkouskaya/19316">Alesia Talkouskaya</a> and Davis also scored as USC closed it out.</p>
+<p>The Lady Tigers had no field goals over the final 6:29, and all 12 Trojans scored.</p>
+<p>It was USC's fifth 100-point game this season, the most since 1985-86.</p>
+<p>Next up is Youngstown State, visiting the Galen Center on Sunday, Dec. 13 (2 p.m. PT, B1G+).</p>
+<p style="margin-bottom:0"><strong>NOTES:</strong></p>
+<ul>
+<li>The Trojans are 3-1 all-time against the Tigers, with three straight wins in the series.</li>
+<li>USC improved to 9-1 (4-0 at home) and has won six in a row.</li>
+<li>The 120 points rank third in program history for a single game; it is the first season since 1985-86 with five 100+ point games.</li>
+<li>The 78 first-half points: a program record, the top total by any Power Four team this season, and No. 2 ever among power conference teams (behind UConn vs. Saint Francis, March 17, 2018). The total is also shared with North Texas and Georgia Southern for this season's best half nationally and ties for 7th on the all-time NCAA women's list.</li>
+<li>Shooting 67.2% is USC's best since Feb. 14, 1987 vs. Arizona (67.8%, 40-for-59 FG).</li>
+<li>Season bests from three (46.2%, 6-for-13) and the line (82.4%, 28-for-34); the 28 free-throw points were also a season high.</li>
+<li>Double figures: <a href="https://usctrojans.com/sports/womens-basketball/roster/saniyah-hall/18629">Saniyah Hall</a> (FR) 27, <a href="https://usctrojans.com/sports/womens-basketball/roster/juju-watkins/18627">JuJu Watkins</a> (SR) 19, <a href="https://usctrojans.com/sports/womens-basketball/roster/jazzy-davidson/18622">Jazzy Davidson</a> (SO) 19, <a href="https://usctrojans.com/sports/womens-basketball/roster/laura-williams/18628">Laura Williams</a> (R-SO) 12 and <a href="https://usctrojans.com/sports/womens-basketball/roster/kennedy-smith/18626">Kennedy Smith</a> (JR) 10. Hall and Watkins have now both scored in double figures in 10 straight games.</li>
+<li>Hall: career and game highs of 27 points (FG 9-for-11, 3PT 1-for-1, FT 8-for-8) and four steals, plus seven rebounds and three assists in 25 minutes; her eight made free throws were a career best.</li>
+<li>Davidson: 19 points in 24 minutes (FG 5-for-7, 3PT 3-for-3, FT 6-for-6), sharing the game high with three made threes; her six free throws were a season best.</li>
+<li>Watkins: 19 points (7-for-7 FT), season and game highs with seven assists, a game-high eight rebounds, one block, one steal and a game-best +44.</li>
+<li>Williams: career highs with 12 points and six field goals (6-for-8 FG), plus four rebounds, two assists and one steal.</li>
+<li>Smith: 10 points (FG 4-for-6, 3PT 2-for-4) in her fifth double-figure game this season, with three rebounds and two assists.</li>
+<li>Davis: passed 200 career rebounds with five boards and added nine points (4-for-4 FG), two assists and two steals.</li>
+<li>For a second straight game, the opponent did not make a field goal in the final six minutes.</li>
+<li>Every Trojan who played scored.</li>
+<li>USC won the paint (72-16), turnover scoring (24-11), the fast break (34-2) and bench scoring (37-7).</li>
+<li>It was the fifth straight game in which USC outrebounded (44-24) and outblocked (6-2) its opponent, and the 9th time this season.</li>
+</ul>
+      </div>
+    </div>
+  </article>
+
+  <aside class="rail" aria-label="Related">
+    <section class="rail-card">
+      <div class="s-heading"><h2>Related News</h2></div>
+      <ul class="rel-list">
+        <li class="rel-item"><a href="https://usctrojans.com/news/2026/12/7/womens-basketball-no-x-usc-womens-returns-to-galen-center-to-host-grambling-state">No. 4 USC Women's Basketball Returns to Galen Center to Host Grambling State</a><time datetime="2026-12-07">Monday, December 07</time></li>
+        <li class="rel-item"><a href="https://usctrojans.com/news/2026/12/5/no-4-usc-womens-basketball-recap-story">No. 4 USC Women's Basketball Locks Down No. 16 Washington With 82-63 Road Win</a><time datetime="2026-12-05">Saturday, December 05</time></li>
+        <li class="rel-item"><a href="https://usctrojans.com/news/2026/12/3/no-4-usc-womens-basketball-opens-big-ten-conference-play-at-no-16-washington">No. 4 USC Women's Basketball Opens Big Ten Conference Play at No. 16 Washington</a><time datetime="2026-12-03">Thursday, December 03</time></li>
+      </ul>
+      <a class="btn-all" href="https://usctrojans.com/sports/womens-basketball/archives">All News</a>
+    </section>
+    <section class="rail-card">
+      <div class="s-heading"><h2>Players Mentioned</h2></div>
+      <ul class="people">
+        <li class="person"><span class="person__num" aria-label="Jersey number 9">9</span><div><a class="person__name" href="https://usctrojans.com/sports/womens-basketball/roster/jazzy-davidson/18622">Jazzy Davidson</a><div class="person__pos">G / Women's Basketball</div></div></li>
+        <li class="person"><span class="person__num" aria-label="Jersey number 3">3</span><div><a class="person__name" href="https://usctrojans.com/sports/womens-basketball/roster/pania-davis/18630">Pania Davis</a><div class="person__pos">C / Women's Basketball</div></div></li>
+        <li class="person"><span class="person__num" aria-label="Jersey number 4">4</span><div><a class="person__name" href="https://usctrojans.com/sports/womens-basketball/roster/rian-forestier/18624">Rian Forestier</a><div class="person__pos">G / Women's Basketball</div></div></li>
+        <li class="person"><span class="person__num" aria-label="Jersey number 2">2</span><div><a class="person__name" href="https://usctrojans.com/sports/womens-basketball/roster/saniyah-hall/18629">Saniyah Hall</a><div class="person__pos">G/F / Women's Basketball</div></div></li>
+        <li class="person"><span class="person__num" aria-label="Jersey number 17">17</span><div><a class="person__name" href="https://usctrojans.com/sports/womens-basketball/roster/sara-okeke/18632">Sara Okeke</a><div class="person__pos">F/C / Women's Basketball</div></div></li>
+        <li class="person"><span class="person__num" aria-label="Jersey number 11">11</span><div><a class="person__name" href="https://usctrojans.com/sports/womens-basketball/roster/kennedy-smith/18626">Kennedy Smith</a><div class="person__pos">G / Women's Basketball</div></div></li>
+        <li class="person"><span class="person__num" aria-label="Jersey number 13">13</span><div><a class="person__name" href="https://usctrojans.com/sports/womens-basketball/roster/alesia-talkouskaya/19316">Alesia Talkouskaya</a><div class="person__pos">G/F / Women's Basketball</div></div></li>
+        <li class="person"><span class="person__num" aria-label="Jersey number 12">12</span><div><a class="person__name" href="https://usctrojans.com/sports/womens-basketball/roster/juju-watkins/18627">JuJu Watkins</a><div class="person__pos">G / Women's Basketball</div></div></li>
+        <li class="person"><span class="person__num" aria-label="Jersey number 6">6</span><div><a class="person__name" href="https://usctrojans.com/sports/womens-basketball/roster/laura-williams/18628">Laura Williams</a><div class="person__pos">F / Women's Basketball</div></div></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="foot-brand" href="https://usctrojans.com/" aria-label="USC Athletics"><span class="foot-brand__logo"><svg viewBox="0 0 50 77" width="50" height="77" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="USC SC interlock logo"><path d="M37.3614 40.096V31.2877H42.1789L48.799 38.2065V46.928H39.685V40.096H37.3614ZM36.1978 43.2011L29.5777 50.12H24.7637V41.3117H27.0873V30.0755H8.50851L1.88839 23.1566V8.13799L8.51199 1.21914H29.5812L36.2013 8.14146V16.863H27.0873V10.0275H11.0024V21.2671H29.5777L36.1978 28.186V43.2046V43.2011ZM23.6001 40.096V66.976H39.685V60.144H48.799V68.869L42.1754 75.7878H21.1062L14.4861 68.869V38.21L21.1097 31.2911H25.9272V40.0995H23.6036L23.6001 40.096ZM13.326 50.12H8.50851L1.88839 43.2011V34.4796H11.0024V41.3117H13.326V50.12ZM49.9591 48.1437V37.7029L42.6582 30.072H37.3579V27.6789L30.057 20.048H12.1625V11.2397H25.9237V18.0717H37.3614V7.63088L30.0605 0H8.02919L0.728271 7.63088V23.6568L8.02919 31.2877H19.4669L13.3295 37.7029V40.096H12.1659V33.264H0.728271V43.7048L8.02919 51.3357H13.326V69.3691L20.6269 77H42.6582L49.9591 69.3691V58.9283H38.5215V65.7603H24.7602V51.3322H30.057L37.3579 43.7013V41.3082H38.518V48.1402H49.9557L49.9591 48.1437Z" fill="#FFCD03"/><path d="M39.685 46.928H48.7989V38.2065L42.1788 31.2877H37.3613V40.096H39.685V46.928Z" fill="#9D2235"/><path d="M11.0024 21.2636V10.024H27.0873V16.856H36.1978V8.13449L29.5777 1.21564H8.51203L1.88843 8.13449V23.1531L8.50855 30.072H27.0873V41.3082H24.7637V50.12H29.5777L36.1978 43.2011V28.1825L29.5777 21.2636H11.0024Z" fill="#9D2235"/><path d="M11.0024 34.4762H1.88843V43.1977L8.50855 50.12H13.326V41.3082H11.0024V34.4762Z" fill="#9D2235"/><path d="M25.9237 31.2877H21.1097L14.4861 38.203V38.2065V68.8655L21.1062 75.7843H42.1754L48.799 68.8655V60.144H39.685V66.976H23.6001V40.096H25.9237V31.2877Z" fill="#9D2235"/></svg></span><span class="foot-brand__name">USC Athletics</span></a>
+    <p class="foot-copy">© 2026 Instaread Demo Factory — Original layout built for demonstration purposes only.</p>
+  </div>
+</footer>
+
+<!-- Floating player -->
+<div class="fp" id="fp" aria-label="Floating audio player" aria-hidden="true">
+  <button class="fp-play" id="fpPlay" aria-label="Play audio" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6c0 .6.7 1 1.2.7l9-5.8c.5-.3.5-1 0-1.3l-9-5.9C4.7 1.2 4 1.6 4 2.2z"/></svg></button>
+  <div class="fp-mid">
+    <div class="fp-top">
+      <span class="fp-label">Now playing</span>
+      <div class="fp-mq" id="fpMq"><span id="fpMqText">Saniyah Hall’s Career Night Powers No. 4 USC Past Grambling State, 120-55</span></div>
+    </div>
+    <div class="fp-bot">
+      <div class="fp-track" id="fpTrack" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fp-fill" id="fpFill"></div><div class="fp-knob" id="fpKnob"></div></div>
+      <span class="fp-time" id="fpTime">0:00 / 0:00</span>
+    </div>
+  </div>
+  <button class="fp-skip" id="fpBack" aria-label="Back 15 seconds">−15</button>
+  <button class="fp-skip" id="fpFwd" aria-label="Forward 15 seconds">+15</button>
+  <button class="fp-close" id="fpClose" aria-label="Close player"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+</div>
+
+<div class="demo-badge" id="demoBadge">VISUAL DEMO ONLY - NO AUDIO</div>
+
+<script>
+(function(){
+  var PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6c0 .6.7 1 1.2.7l9-5.8c.5-.3.5-1 0-1.3l-9-5.9C4.7 1.2 4 1.6 4 2.2z"/></svg>', PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg>';
+  var root=document.documentElement;
+  var stack=document.getElementById('topStack');
+
+  /* ---- sticky stack height ---- */
+  function setStack(){ root.style.setProperty('--stack-h', stack.offsetHeight+'px'); }
+  setStack();
+  if (window.ResizeObserver) new ResizeObserver(setStack).observe(stack); else window.addEventListener('resize',setStack);
+
+
+  /* ---- header "stuck" state (SIDEARM html.header-stuck): hide Greek-key strip, shrink logo tab ---- */
+  var isStuck=false;
+  function setStuck(){
+    var y=window.scrollY||0;
+    var want = isStuck ? y>8 : y>96;
+    if(want!==isStuck){ isStuck=want; root.classList.toggle('stuck',want); }
+  }
+  setStuck();
+  window.addEventListener('scroll',setStuck,{passive:true});
+
+  /* ---- header menu ---- */
+  var hb=document.getElementById('hamBtn'), hm=document.getElementById('hamMenu');
+  hb.addEventListener('click',function(e){ e.stopPropagation(); var open=hb.getAttribute('aria-expanded')!=='true'; hb.setAttribute('aria-expanded',open?'true':'false'); hm.hidden=!open; });
+  document.addEventListener('click',function(e){ if(!e.target.closest('#hamMenu')){ hb.setAttribute('aria-expanded','false'); hm.hidden=true; } });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ hb.setAttribute('aria-expanded','false'); hm.hidden=true; } });
+
+  /* ---- simulated audio state ---- */
+  var words=1247;
+  var state={dur:Math.max(60,Math.round(words/155*60)), t:0, playing:false, last:0};
+  function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+
+  /* ---- waveform ---- */
+  var wave=document.getElementById('irWave'), bars=[], heights=[];
+  var seed=20261208; function rnd(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }
+  for(var i=0;i<400;i++){
+    var env=0.55+0.45*Math.sin(i*0.21)*Math.sin(i*0.047+1.3);
+    var h=0.18+0.82*Math.min(1,Math.max(0, env*(0.45+0.75*rnd())));
+    heights.push(h);
+  }
+  function buildWave(){
+    var w=wave.clientWidth; if(!w) return;
+    var n=Math.floor((w+3)/5);
+    if(n===bars.length) return;
+    wave.textContent=''; bars=[];
+    var frag=document.createDocumentFragment();
+    for(var i=0;i<n;i++){
+      var b=document.createElement('span'); b.className='ir-bar';
+      b.style.left=(i*5)+'px'; b.style.height=Math.round(heights[i%heights.length]*40)+'px';
+      frag.appendChild(b); bars.push(b);
+    }
+    wave.appendChild(frag); render();
+  }
+  if (window.ResizeObserver) new ResizeObserver(buildWave).observe(wave); else window.addEventListener('resize',buildWave);
+
+  var playBtns=[].slice.call(document.querySelectorAll('[data-play]'));
+  var irTime=document.getElementById('irTime'), fpTime=document.getElementById('fpTime');
+  var fpFill=document.getElementById('fpFill'), fpKnob=document.getElementById('fpKnob'), fpTrack=document.getElementById('fpTrack');
+  var lastOn=-1, lastPlaying=null;
+  function render(){
+    var p=state.t/state.dur, n=bars.length, on=Math.round(p*n);
+    for(var i=0;i<n;i++){
+      bars[i].classList.toggle('on', i<on);
+      bars[i].classList.toggle('live', state.playing && i>=on-3 && i<on);
+    }
+    var txt=fmt(state.t)+' / '+fmt(state.dur);
+    irTime.textContent=txt; fpTime.textContent=txt;
+    fpFill.style.width=(p*100)+'%'; fpKnob.style.left=(p*100)+'%';
+    var pct=Math.round(p*100); wave.setAttribute('aria-valuenow',pct); fpTrack.setAttribute('aria-valuenow',pct);
+    if(lastPlaying!==state.playing){
+      lastPlaying=state.playing;
+      playBtns.forEach(function(b){ b.innerHTML=state.playing?PAUSE:PLAY; b.setAttribute('aria-label',state.playing?'Pause audio':'Play audio'); });
+    }
+  }
+  function tick(now){
+    if(!state.playing) return;
+    state.t+= (now-state.last)/1000; state.last=now;
+    if(state.t>=state.dur){ state.t=0; state.playing=false; }
+    render();
+    if(state.playing) requestAnimationFrame(tick);
+  }
+  function setPlaying(on){
+    state.playing=on;
+    if(on){ closed=false; state.last=performance.now(); requestAnimationFrame(tick); }
+    render(); updateFloat();
+  }
+  playBtns.forEach(function(b){ b.addEventListener('click',function(){ setPlaying(!state.playing); }); });
+  function seek(t){ state.t=Math.min(state.dur-0.01,Math.max(0,t)); state.last=performance.now(); render(); }
+  document.getElementById('fpBack').addEventListener('click',function(){ seek(state.t-15); });
+  document.getElementById('fpFwd').addEventListener('click',function(){ seek(state.t+15); });
+
+  function scrub(el){
+    var drag=false;
+    function at(e){ var r=el.getBoundingClientRect(); seek((e.clientX-r.left)/r.width*state.dur); }
+    el.addEventListener('pointerdown',function(e){ drag=true; try{el.setPointerCapture(e.pointerId);}catch(_){} at(e); });
+    el.addEventListener('pointermove',function(e){ if(drag) at(e); });
+    el.addEventListener('pointerup',function(){ drag=false; });
+    el.addEventListener('pointercancel',function(){ drag=false; });
+    el.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){ seek(state.t+5); e.preventDefault(); }
+      else if(e.key==='ArrowLeft'){ seek(state.t-5); e.preventDefault(); }
+      else if(e.key===' '||e.key==='Enter'){ setPlaying(!state.playing); e.preventDefault(); }
+    });
+  }
+  scrub(wave); scrub(fpTrack);
+
+  /* ---- floating player ---- */
+  var fp=document.getElementById('fp'), inline=document.getElementById('irInline'), badge=document.getElementById('demoBadge');
+  var closed=false;
+  document.getElementById('fpClose').addEventListener('click',function(){ closed=true; setPlaying(false); });
+  function placeFloat(){
+    var vw=document.documentElement.clientWidth;
+    var w=fp.offsetWidth, left=(vw-w)/2, right=left+w;
+    var br=badge.getBoundingClientRect();
+    var gapBottom=window.innerHeight-br.bottom;
+    var bottom = right > br.left-8 ? (window.innerHeight-br.top)+10 : gapBottom;
+    root.style.setProperty('--fp-bottom', Math.round(bottom)+'px');
+  }
+  function updateFloat(){
+    var r=inline.getBoundingClientRect();
+    var show=!closed && r.bottom < stack.offsetHeight;
+    fp.classList.toggle('show',show);
+    fp.setAttribute('aria-hidden',show?'false':'true');
+    fp.inert=!show;
+  }
+  var ticking=false;
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; updateFloat(); }); } },{passive:true});
+  window.addEventListener('resize',function(){ placeFloat(); updateFloat(); setMarquee(); });
+
+  /* ---- marquee headline ---- */
+  var mq=document.getElementById('fpMq'), mqt=document.getElementById('fpMqText');
+  function setMarquee(){
+    var over=mqt.scrollWidth-mq.clientWidth;
+    if(over>4){ mq.classList.add('scroll'); mq.style.setProperty('--mq-shift',(-over-8)+'px'); mq.style.setProperty('--mq-d',Math.max(5,over/18)+'s'); }
+    else mq.classList.remove('scroll');
+  }
+
+  placeFloat(); updateFloat(); render(); buildWave(); setMarquee();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setStack(); buildWave(); setMarquee(); placeFloat(); });
+})();
+</script>
